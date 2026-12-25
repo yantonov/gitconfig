@@ -2,8 +2,6 @@
 
 .DEFAULT_GOAL := help
 
-SRC_DIR := $(CURDIR)/src
-
 help:
 	@echo "Usage: make [target]"
 	@echo ""
@@ -18,8 +16,5 @@ help-all:
 	@echo "All targets are public."
 
 install:
-	ln -s "$(SRC_DIR)/.gitconfig" "$(HOME)/.gitconfig"
-	ln -s "$(SRC_DIR)/.gitdelta" "$(HOME)/.gitdelta"
-	ln -s "$(SRC_DIR)/.gitaliases" "$(HOME)/.gitaliases"
-	ln -s "$(SRC_DIR)/.gitdifft" "$(HOME)/.gitdifft"
+	cd src && dot link
 
